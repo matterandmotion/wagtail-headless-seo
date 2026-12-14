@@ -1,0 +1,26 @@
+# Weekly, one grouped pull request per ecosystem. A short cooldown skips
+# releases that are only days old (security updates are not delayed).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Only uv.lock (the development environment) changes: the package's own
+  # dependency range in pyproject.toml is widened by hand when CI proves it.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    versioning-strategy: lockfile-only
+    groups:
+      dev-dependencies:
+        patterns: ["*"]
