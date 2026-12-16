@@ -21,6 +21,13 @@ updates:
     cooldown:
       default-days: 3
     versioning-strategy: lockfile-only
+    # A lock-only update pins one version for every supported Python, and the
+    # latest Wagtail does not support the oldest Python here, so these updates
+    # always fail. CI's "latest" rows install the newest Wagtail and Django
+    # regardless of the lock.
+    ignore:
+      - dependency-name: wagtail
+      - dependency-name: django
     groups:
       dev-dependencies:
         patterns: ["*"]
