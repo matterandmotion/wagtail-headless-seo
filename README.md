@@ -333,8 +333,9 @@ uv run --with "wagtail>=7.4,<7.5" --with "django>=5.2,<5.3" pytest     # Wagtail
 
 ### Releasing
 
-1. Set the new `version` in `pyproject.toml` and move the `Unreleased` notes in
-   `CHANGELOG.md` under that version.
+1. Set the new `version` in `pyproject.toml`, run `uv lock` (the lockfile
+   records the package's own version, and CI runs with `--locked`), and move
+   the `Unreleased` notes in `CHANGELOG.md` under that version.
 2. Merge to `main`, then push a tag for it, e.g. `git tag v0.2.0 && git push
    origin v0.2.0`.
 
